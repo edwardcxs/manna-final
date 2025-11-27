@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" class="snap-y snap-mandatory h-screen overflow-y-scroll scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manna Holy Wheat | Artisan Bakery</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-cream': '#FDFBF7',
+                        'brand-beige': '#F2E8DC',
+                        'brand-brown': '#5D4037',
+                        'brand-accent': '#CCA43B',
+                        'brand-dark': '#2C1810',
+                        'brand-soft-text': '#795548',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'scroll-left': 'scrollLeft 60s linear infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        scrollLeft: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D7CCC8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A1887F;
+        }
+
+        /* Hide scrollbar for gallery but keep functionality */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Menu Tabs Active State */
+        .tab-active {
+            background-color: #5D4037;
+            color: white;
+        }
+        .tab-inactive {
+            background-color: #F2E8DC;
+            color: #5D4037;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-dark font-sans antialiased overflow-x-hidden selection:bg-brand-accent selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-4 px-6 top-0 glass-nav shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="font-serif text-2xl font-bold text-brand-brown flex items-center gap-2">
+                <i class="fa-solid fa-wheat-awn text-brand-accent"></i>
+                Manna Holy Wheat
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-8 font-medium text-brand-soft-text">
+                <a href="#home" class="hover:text-brand-accent transition-colors">Home</a>
+                <a href="#about" class="hover:text-brand-accent transition-colors">About</a>
+                <a href="#menu" class="hover:text-brand-accent transition-colors">Menu</a>
+                <a href="#reviews" class="hover:text-brand-accent transition-colors">Reviews</a>
+                <a href="#contact" class="hover:text-brand-accent transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-brand-brown text-2xl focus:outline-none p-2">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-brand-cream shadow-lg md:hidden flex-col items-center py-6 space-y-4 border-t border-brand-beige">
+            <a href="#home" class="text-lg text-brand-brown hover:text-brand-accent" onclick="toggleMenu()">Home</a>
+            <a href="#about" class="text-lg text-brand-brown hover:text-brand-accent" onclick="toggleMenu()">About</a>
+            <a href="#menu" class="text-lg text-brand-brown hover:text-brand-accent" onclick="toggleMenu()">Menu</a>
+            <a href="#reviews" class="text-lg text-brand-brown hover:text-brand-accent" onclick="toggleMenu()">Reviews</a>
+            <a href="#contact" class="text-lg text-brand-brown hover:text-brand-accent" onclick="toggleMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="snap-start min-h-[100dvh] relative flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                 alt="Fresh Bakery Background" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in-up">
+            <span class="inline-block py-1 px-3 border border-brand-accent/50 rounded-full text-brand-accent bg-black/30 mb-4 text-sm tracking-wider uppercase backdrop-blur-sm">Est. 2024</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white font-bold mb-6 text-shadow leading-tight">
+                Manna <br class="md:hidden"> <span class="text-brand-accent">Holy</span> Wheat
+            </h1>
+            <p class="text-brand-beige text-lg md:text-2xl mb-10 font-light tracking-wide max-w-2xl mx-auto">
+                Cake & Bakery Store – Freshly Made With Love
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="document.getElementById('menu').scrollIntoView()" class="bg-brand-accent hover:bg-yellow-600 text-white px-8 py-4 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg">
+                    Order Now
+                </button>
+                <button onclick="openMenuModal()" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-brand-brown px-8 py-4 rounded-full font-semibold transition-all transform hover:scale-105 backdrop-blur-sm">
+                    View Full Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="snap-start min-h-[100dvh] py-20 px-6 bg-brand-cream flex items-center">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Image -->
+            <div class="relative order-2 md:order-1 group">
+                <div class="absolute -inset-4 bg-brand-beige rounded-2xl transform rotate-3 transition-transform group-hover:rotate-6"></div>
+                <img src="https://images.unsplash.com/photo-1556742400-b5b7c5121f99?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="Bakery Interior" 
+                     class="relative rounded-2xl shadow-xl w-full h-[400px] object-cover">
+            </div>
+            
+            <!-- Text -->
+            <div class="order-1 md:order-2 space-y-6">
+                <h4 class="text-brand-accent font-bold uppercase tracking-widest text-sm">Our Story</h4>
+                <h2 class="font-serif text-4xl md:text-5xl text-brand-brown font-bold leading-tight">Baked with Heart, Served with Joy.</h2>
+                <p class="text-brand-soft-text text-lg leading-relaxed">
+                    At Manna Holy Wheat, we believe that bread is more than just food—it's a memory. Founded in a small kitchen with a big dream, we use only the finest organic flours and traditional artisan techniques.
+                </p>
+                <p class="text-brand-soft-text text-lg leading-relaxed">
+                    From our slow-fermented sourdoughs to our delicate, cloud-like pastries, everything is handmade daily before the sun rises. Come smell the coffee and taste the difference.
+                </p>
+                <div class="flex gap-8 pt-4">
+                    <div class="text-center">
+                        <span class="block text-3xl font-serif font-bold text-brand-brown">15+</span>
+                        <span class="text-sm text-brand-soft-text">Daily Breads</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-serif font-bold text-brand-brown">100%</span>
+                        <span class="text-sm text-brand-soft-text">Fresh Ingredients</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-serif font-bold text-brand-brown">5k+</span>
+                        <span class="text-sm text-brand-soft-text">Happy Customers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Photo Gallery -->
+    <section class="snap-start min-h-[100dvh] py-16 bg-brand-beige overflow-hidden flex flex-col justify-center">
+        <div class="px-6 mb-8 flex justify-between items-end max-w-7xl mx-auto w-full">
+            <div>
+                <h4 class="text-brand-brown font-bold uppercase tracking-widest text-sm mb-2">Gallery</h4>
+                <h2 class="font-serif text-3xl md:text-4xl text-brand-dark">A Visual Feast</h2>
+            </div>
+            <span class="text-brand-soft-text text-sm hidden md:inline-block"><i class="fa-solid fa-arrows-left-right mr-2"></i> Swipe to explore</span>
+        </div>
+
+        <!-- Scroll Container -->
+        <div id="gallery-container" class="flex overflow-x-auto gap-4 px-6 pb-8 hide-scroll snap-x snap-mandatory touch-pan-x w-full">
+            <!-- Images Injected via JS -->
+        </div>
+    </section>
+
+    <!-- Menu Section (Preview) -->
+    <section id="menu" class="snap-start min-h-[100dvh] py-20 px-6 bg-brand-cream flex flex-col justify-center">
+        <div class="max-w-4xl mx-auto text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl text-brand-brown font-bold mb-4">Our Favorites</h2>
+            <p class="text-brand-soft-text">A taste of Chef Vijay's fresh baking.</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 w-full">
+            <!-- Menu Preview Items -->
+            <div class="flex justify-between items-center border-b border-brand-beige pb-4 group hover:bg-white hover:shadow-sm p-2 rounded-lg transition-all cursor-default">
+                <div>
+                    <h3 class="font-serif text-xl text-brand-brown group-hover:text-brand-accent transition-colors">Pine Tropic (M)</h3>
+                    <p class="text-sm text-brand-soft-text mt-1">Juicy pineapple, tangy bite.</p>
+                </div>
+                <span class="font-bold text-brand-dark">₹800</span>
+            </div>
+            
+            <div class="flex justify-between items-center border-b border-brand-beige pb-4 group hover:bg-white hover:shadow-sm p-2 rounded-lg transition-all cursor-default">
+                <div>
+                    <h3 class="font-serif text-xl text-brand-brown group-hover:text-brand-accent transition-colors">Choco Muse Pastry</h3>
+                    <p class="text-sm text-brand-soft-text mt-1">Every slice, a signature.</p>
+                </div>
+                <span class="font-bold text-brand-dark">₹70</span>
+            </div>
+
+            <div class="flex justify-between items-center border-b border-brand-beige pb-4 group hover:bg-white hover:shadow-sm p-2 rounded-lg transition-all cursor-default">
+                <div>
+                    <h3 class="font-serif text-xl text-brand-brown group-hover:text-brand-accent transition-colors">Baker’s Delight (M)</h3>
+                    <p class="text-sm text-brand-soft-text mt-1">Vanilla flavor, simple & sweet.</p>
+                </div>
+                <span class="font-bold text-brand-dark">₹140</span>
+            </div>
+
+            <div class="flex justify-between items-center border-b border-brand-beige pb-4 group hover:bg-white hover:shadow-sm p-2 rounded-lg transition-all cursor-default">
+                <div>
+                    <h3 class="font-serif text-xl text-brand-brown group-hover:text-brand-accent transition-colors">Kulhad Chai</h3>
+                    <p class="text-sm text-brand-soft-text mt-1">Served warm in clay.</p>
+                </div>
+                <span class="font-bold text-brand-dark">₹20</span>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <button onclick="openMenuModal()" class="inline-block bg-brand-brown text-white px-10 py-3 rounded-full hover:bg-brand-accent transition-colors shadow-lg font-medium">
+                View Full Menu
+            </button>
+        </div>
+    </section>
+
+    <!-- Reviews Section (Infinite Scroll) -->
+    <section id="reviews" class="snap-start min-h-[100dvh] py-20 bg-brand-beige overflow-hidden flex flex-col justify-center">
+        <div class="text-center mb-12 px-6">
+            <h2 class="font-serif text-4xl font-bold text-brand-brown">What Our Customers Say</h2>
+            <div class="flex justify-center items-center gap-2 mt-4 text-brand-accent">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <span class="text-brand-soft-text text-sm font-sans ml-2">(4.9/5 based on Google Reviews)</span>
+            </div>
+        </div>
+
+        <!-- Scroll Wrapper -->
+        <div class="relative w-full">
+            <div class="absolute left-0 top-0 bottom-0 w-12 md:w-32 bg-gradient-to-r from-brand-beige to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-12 md:w-32 bg-gradient-to-l from-brand-beige to-transparent z-10"></div>
+            
+            <div class="flex animate-scroll-left w-fit hover:[animation-play-state:paused]" id="reviews-track">
+                <!-- Reviews injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="snap-start min-h-[100dvh] py-20 px-6 bg-brand-cream relative flex flex-col justify-center">
+        <div class="max-w-7xl mx-auto rounded-3xl overflow-hidden shadow-2xl bg-white flex flex-col md:flex-row w-full">
+            
+            <!-- Contact Info -->
+            <div class="bg-brand-brown text-brand-beige p-10 md:w-1/3 flex flex-col justify-between relative overflow-hidden">
+                <!-- Decoration -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-accent/20 rounded-full blur-3xl"></div>
+                
+                <div>
+                    <h3 class="font-serif text-3xl font-bold mb-8">Get in Touch</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center flex-shrink-0 text-brand-accent">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Visit Us</p>
+                                <p class="opacity-80">Rourkela, Odisha<br>India</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center flex-shrink-0 text-brand-accent">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Opening Hours</p>
+                                <p class="opacity-80">Mon - Fri: 8am - 10pm</p>
+                                <p class="opacity-80">Sat - Sun: 8am - 11pm</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center flex-shrink-0 text-brand-accent">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Call Us</p>
+                                <p class="opacity-80">+91 98765 43210</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-brand-beige/30 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-brand-beige/30 flex items-center justify-center hover:bg-brand-accent hover:border-brand-accent transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <!-- Form & Map -->
+            <div class="p-10 md:w-2/3 bg-white flex flex-col">
+                <!-- Map Placeholder -->
+                <div class="h-full min-h-[350px] bg-gray-100 rounded-xl overflow-hidden relative group">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" alt="Map Location">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <button class="bg-white/90 backdrop-blur px-6 py-2 rounded-full shadow-lg text-sm font-bold text-brand-brown hover:bg-brand-accent hover:text-white transition-colors">
+                            <i class="fa-solid fa-map-location-dot mr-2"></i> View on Google Maps
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Mobile Call Button -->
+        <div class="md:hidden fixed bottom-6 right-6 z-40">
+            <a href="tel:+919876543210" class="flex items-center justify-center w-14 h-14 bg-brand-accent text-white rounded-full shadow-2xl animate-bounce">
+                <i class="fa-solid fa-phone text-xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="snap-start bg-brand-dark text-brand-beige py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 border-b border-white/10 pb-8">
+            <div class="text-center md:text-left">
+                <a href="#" class="font-serif text-2xl font-bold flex items-center justify-center md:justify-start gap-2 mb-2">
+                    <i class="fa-solid fa-wheat-awn text-brand-accent"></i>
+                    Manna Holy Wheat
+                </a>
+                <p class="text-sm opacity-60">The Home of Fresh Baking. By Chef Vijay.</p>
+            </div>
+            
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="#home" class="hover:text-brand-accent">Home</a>
+                <a href="#menu" class="hover:text-brand-accent">Menu</a>
+                <a href="#contact" class="hover:text-brand-accent">Contact</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs opacity-50">
+            <p>&copy; 2024 Manna Holy Wheat. All rights reserved.</p>
+            <p>Designed with <i class="fa-solid fa-heart text-brand-accent"></i> in India.</p>
+        </div>
+    </footer>
+
+    <!-- Full Screen Menu Modal -->
+    <div id="menu-modal" class="fixed inset-0 z-[60] hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeMenuModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="absolute inset-x-0 bottom-0 md:inset-0 md:flex md:items-center md:justify-center pointer-events-none">
+            <div class="bg-brand-cream w-full md:w-[800px] h-[90vh] md:h-[85vh] rounded-t-3xl md:rounded-2xl shadow-2xl pointer-events-auto flex flex-col overflow-hidden transform transition-transform duration-300 translate-y-full md:translate-y-0 scale-95 md:scale-100 opacity-0" id="modal-panel">
+                
+                <!-- Header -->
+                <div class="p-4 md:p-6 border-b border-brand-beige flex justify-between items-center bg-white sticky top-0 z-20">
+                    <div>
+                        <h2 class="font-serif text-xl md:text-2xl font-bold text-brand-brown">Menu</h2>
+                        <p class="text-xs text-brand-soft-text">By Chef Vijay | The Home of Fresh Baking</p>
+                    </div>
+                    <button onclick="closeMenuModal()" class="w-10 h-10 rounded-full bg-brand-beige hover:bg-brand-accent hover:text-white transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex border-b border-brand-beige sticky top-[72px] z-20 bg-brand-cream">
+                    <button id="tab-bakery" onclick="switchTab('bakery')" class="flex-1 py-3 text-center font-bold font-serif transition-colors tab-active">
+                        MANNA – Bakery
+                    </button>
+                    <button id="tab-cafe" onclick="switchTab('cafe')" class="flex-1 py-3 text-center font-bold font-serif transition-colors tab-inactive">
+                        MANNA – Café
+                    </button>
+                </div>
+
+                <!-- Scrollable Content -->
+                <div class="overflow-y-auto p-4 md:p-6 space-y-8 flex-1" id="menu-content">
+                    
+                    <!-- TAB 1: BAKERY MENU -->
+                    <div id="content-bakery" class="space-y-8 animate-fade-in-up">
+                        
+                        <!-- Section: Regular Cakes -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-brown mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">REGULAR CAKES</h3>
+                                <div class="text-xs font-bold text-brand-soft-text space-x-2"><span>M</span><span>|</span><span>L</span></div>
+                            </div>
+                            <div class="grid gap-3">
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm md:text-base">Baker’s Delight</p><p class="text-xs text-brand-soft-text">Vanilla flavor, simple & sweet</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2">₹140</span> <span class="font-bold">₹250</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm md:text-base">Choco Velvet</p><p class="text-xs text-brand-soft-text">Chopped choco sprinkles all over</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2">₹150</span> <span class="font-bold">₹300</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm md:text-base">Dry-Fruit Bite</p><p class="text-xs text-brand-soft-text">Cashew & raisin, wholesome bite</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2">₹160</span> <span class="font-bold">₹300</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm md:text-base">Madwa Bliss</p><p class="text-xs text-brand-soft-text">Tasty ragi, healthy tummy</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2 text-gray-300">—</span> <span class="font-bold">₹300</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm md:text-base">Tipsy Crumb</p><p class="text-xs text-brand-soft-text">Rum-raisins with mellow charm</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2 text-gray-300">—</span> <span class="font-bold">₹400</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm md:text-base">Oat Husk</p><p class="text-xs text-brand-soft-text">Oat infused with earthy atta</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2 text-gray-300">—</span> <span class="font-bold">₹450</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Bento Cake -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-brown mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">BENTO CAKE</h3>
+                            </div>
+                            <div class="grid gap-3">
+                                <div class="flex justify-between">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Choco Box</p><p class="text-xs text-brand-soft-text">Palm-size yummy choco filling</p></div>
+                                    <div class="font-bold text-sm">₹300</div>
+                                </div>
+                                <div class="flex justify-between">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Butter Box</p><p class="text-xs text-brand-soft-text">In-house butterscotch flavor</p></div>
+                                    <div class="font-bold text-sm">₹350</div>
+                                </div>
+                                <div class="flex justify-between">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Pine Box</p><p class="text-xs text-brand-soft-text">Pineapple tropic lush</p></div>
+                                    <div class="font-bold text-sm">₹350</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Cream Cake -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-brown mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">CREAM CAKE</h3>
+                                <div class="text-xs font-bold text-brand-soft-text space-x-2"><span>S</span><span>|</span><span>M</span><span>|</span><span>L</span></div>
+                            </div>
+                            <div class="grid gap-4">
+                                <!-- Row -->
+                                <div class="flex justify-between items-center">
+                                    <div class="w-1/2">
+                                        <p class="font-bold text-brand-brown text-sm">Pine Tropic</p>
+                                        <p class="text-xs text-brand-soft-text">Juicy pineapple, tangy bite</p>
+                                    </div>
+                                    <div class="w-1/2 text-right text-sm">
+                                        <span class="text-xs opacity-70">₹</span>450 | <span class="text-xs opacity-70">₹</span>800 | <span class="font-bold">₹1300</span>
+                                    </div>
+                                </div>
+                                <!-- Row -->
+                                <div class="flex justify-between items-center">
+                                    <div class="w-1/2">
+                                        <p class="font-bold text-brand-brown text-sm">Butterscotch Kiss</p>
+                                        <p class="text-xs text-brand-soft-text">Sweet, smooth caramel touch</p>
+                                    </div>
+                                    <div class="w-1/2 text-right text-sm">
+                                        <span class="text-xs opacity-70">₹</span>450 | <span class="text-xs opacity-70">₹</span>800 | <span class="font-bold">₹1300</span>
+                                    </div>
+                                </div>
+                                <!-- Row -->
+                                <div class="flex justify-between items-center">
+                                    <div class="w-1/2">
+                                        <p class="font-bold text-brand-brown text-sm">Chocoholic</p>
+                                        <p class="text-xs text-brand-soft-text">Cream & chunks of warm cocoa</p>
+                                    </div>
+                                    <div class="w-1/2 text-right text-sm">
+                                        <span class="text-xs opacity-70">₹</span>480 | <span class="text-xs opacity-70">₹</span>600 | <span class="font-bold">₹1200</span>
+                                    </div>
+                                </div>
+                                <!-- Row -->
+                                <div class="flex justify-between items-center">
+                                    <div class="w-1/2">
+                                        <p class="font-bold text-brand-brown text-sm">Caramel Symphony</p>
+                                        <p class="text-xs text-brand-soft-text">Choco, coffee cream & caramel</p>
+                                    </div>
+                                    <div class="w-1/2 text-right text-sm">
+                                        <span class="text-xs opacity-70">₹</span>500 | <span class="text-xs opacity-70">₹</span>950 | <span class="font-bold">₹1500</span>
+                                    </div>
+                                </div>
+                                <!-- Row -->
+                                <div class="flex justify-between items-center">
+                                    <div class="w-1/2">
+                                        <p class="font-bold text-brand-brown text-sm">Milky Way</p>
+                                        <p class="text-xs text-brand-soft-text">White choco with cinnamon rush</p>
+                                    </div>
+                                    <div class="w-1/2 text-right text-sm">
+                                        <span class="text-xs opacity-70">₹</span>520 | <span class="text-xs opacity-70">₹</span>950 | <span class="font-bold">₹1500</span>
+                                    </div>
+                                </div>
+                                 <!-- Row -->
+                                 <div class="flex justify-between items-center">
+                                    <div class="w-1/2">
+                                        <p class="font-bold text-brand-brown text-sm">Blueberry Rush</p>
+                                        <p class="text-xs text-brand-soft-text">Chopped berries, sweet & sour</p>
+                                    </div>
+                                    <div class="w-1/2 text-right text-sm">
+                                        <span class="text-xs opacity-70">₹</span>550 | <span class="text-xs opacity-70">₹</span>1100 | <span class="font-bold">₹1500</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Section: Premium Cakes -->
+                         <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-brown mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">PREMIUM CAKES</h3>
+                                <div class="text-xs font-bold text-brand-soft-text space-x-2"><span>M</span><span>|</span><span>L</span></div>
+                            </div>
+                            <div class="grid gap-3">
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Cran Bloom</p><p class="text-xs text-brand-soft-text">Tart berries with creamy bite</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2">₹600</span> <span class="font-bold">₹1200</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Coffee Muse</p><p class="text-xs text-brand-soft-text">Warm chocolate, smooth coffee</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2">₹700</span> <span class="font-bold">₹1300</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Dark Bloom Pista</p><p class="text-xs text-brand-soft-text">Choco, caramel & pista trio</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2">₹1250</span> <span class="text-gray-300">—</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Mellow Cheesecake</p><p class="text-xs text-brand-soft-text">Smoky crust with crumb & syrup</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2 text-gray-300">—</span> <span class="font-bold">₹1200</span></div>
+                                </div>
+                                <div class="flex justify-between items-start">
+                                    <div class="pr-2"><p class="font-bold text-brand-brown text-sm">Wildberry Cheesecake</p><p class="text-xs text-brand-soft-text">Star-anise touch, blueberry compote</p></div>
+                                    <div class="text-right text-sm whitespace-nowrap"><span class="mr-2 text-gray-300">—</span> <span class="font-bold">₹1440</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Section: XL Cakes -->
+                         <div class="bg-brand-beige/50 p-4 rounded-lg">
+                            <h3 class="font-serif text-lg font-bold text-brand-dark mb-3">XL CAKES</h3>
+                            <ul class="text-sm space-y-2 text-brand-brown">
+                                <li class="flex justify-between"><span>Double Decker</span> <span>₹2500 – ₹4000</span></li>
+                                <li class="flex justify-between"><span>Marriage Double Decker</span> <span>Starts from ₹3300</span></li>
+                                <li class="flex justify-between"><span>Triple Deckers</span> <span>Above ₹4200</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="text-xs text-brand-soft-text mt-4 italic">
+                            * Note: Contact bakers for flavor & filling customization. Baker’s Delight also available in Jaggery (Gur). M=Medium, L=Large.
+                        </div>
+
+                    </div>
+
+                    <!-- TAB 2: CAFE MENU -->
+                    <div id="content-cafe" class="space-y-8 hidden animate-fade-in-up">
+                        
+                         <!-- Section: Cupcake -->
+                         <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-accent mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">CUPCAKE</h3>
+                                <p class="text-xs italic text-brand-soft-text">Mini Cakes, Big Flavor</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div class="flex justify-between border-b border-dotted border-gray-300 pb-1"><span>Plain</span> <b>₹20</b></div>
+                                <div class="flex justify-between border-b border-dotted border-gray-300 pb-1"><span>Cream</span> <b>₹30</b></div>
+                                <div class="flex justify-between border-b border-dotted border-gray-300 pb-1"><span>Choco</span> <b>₹30</b></div>
+                                <div class="flex justify-between border-b border-dotted border-gray-300 pb-1"><span>Choco Cream</span> <b>₹40</b></div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Cookie -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-accent mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">COOKIE</h3>
+                                <p class="text-xs italic text-brand-soft-text">Crunchy Baked Biscuit</p>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span>Choco</span> <b>₹20</b></div>
+                                <div class="flex justify-between"><span>Dry Fruit (On Order)</span> <b>₹30</b></div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Dessert Cup -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-accent mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">DESSERT CUP</h3>
+                                <p class="text-xs italic text-brand-soft-text">Crumb & Cream</p>
+                            </div>
+                            <div class="flex justify-between text-sm"><span>Classic Cup</span> <b>₹40</b></div>
+                        </div>
+
+                        <!-- Section: Pastry -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-accent mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">PASTRY</h3>
+                                <p class="text-xs italic text-brand-soft-text">Every Slice, a Signature</p>
+                            </div>
+                            <div class="grid gap-2 text-sm">
+                                <div class="flex justify-between"><span>Choco Muse</span> <b>₹70</b></div>
+                                <div class="flex justify-between"><span>Pine Glaze</span> <b>₹80</b></div>
+                                <div class="flex justify-between"><span>Butterscotch Kiss</span> <b>₹100</b></div>
+                                <div class="flex justify-between"><span>Caramel Symphony</span> <b>₹120</b></div>
+                                <div class="flex justify-between"><span>Dark Bloom Pista</span> <b>₹160</b></div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Cheesecake -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-accent mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">MANNA’S CHEESECAKE</h3>
+                                <p class="text-xs italic text-brand-soft-text">Cream Cheesecake infused with spices</p>
+                            </div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between"><span>Mellow</span> <b>₹150</b></div>
+                                <div class="flex justify-between"><span>Wildberry</span> <b>₹180</b></div>
+                            </div>
+                        </div>
+
+                        <!-- Section: Beverages -->
+                        <div>
+                            <div class="flex justify-between items-end border-b-2 border-brand-accent mb-4 pb-1">
+                                <h3 class="font-serif text-lg font-bold text-brand-dark">BEVERAGES</h3>
+                            </div>
+                            <div class="grid gap-2 text-sm">
+                                <div class="flex justify-between"><span>Kulhad Chai</span> <b>₹20</b></div>
+                                <div class="flex justify-between"><span>Kulhad Coffee</span> <b>₹20</b></div>
+                                <div class="flex justify-between"><span>Cold Coffee</span> <b>₹100</b></div>
+                                <div class="flex justify-between"><span>Hot Chocolate</span> <b>₹120</b></div>
+                                <div class="flex justify-between"><span>Oreo Shake</span> <b>₹120</b></div>
+                                <div class="flex justify-between"><span>Matcha</span> <b>₹150</b></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Mobile Menu Logic
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const icon = mobileMenuBtn.querySelector('i');
+            if(mobileMenu.classList.contains('flex')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // 2. Gallery Injection Logic
+        const galleryContainer = document.getElementById('gallery-container');
+        const galleryImages = [
+            'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=600&h=800&fit=crop', // Croissants
+            'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&h=800&fit=crop', // Bread on shelf
+            'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=800&fit=crop', // Cake
+            'https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=600&h=800&fit=crop', // Cupcakes
+            'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?w=600&h=800&fit=crop', // Pancake
+            'https://images.unsplash.com/photo-1495147466023-ac5c588e2e94?w=600&h=800&fit=crop', // Donuts
+            'https://images.unsplash.com/photo-1608198093002-ad4e005484ec?w=600&h=800&fit=crop', // Cookies
+            'https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600&h=800&fit=crop', // Scones
+            'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&h=800&fit=crop', // Cup of coffee
+            'https://images.unsplash.com/photo-1610450949352-78d1209b0278?w=600&h=800&fit=crop', // Interior
+            'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=600&h=800&fit=crop', // Cupcake
+            'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=800&fit=crop', // Strawberry Cake
+        ];
+
+        galleryImages.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.className = "h-72 w-56 object-cover rounded-lg shadow-md flex-shrink-0 snap-center hover:scale-105 transition-transform duration-300";
+            img.alt = "Bakery Delights";
+            galleryContainer.appendChild(img);
+        });
+
+        // 3. Review Infinite Scroll Injection
+        const reviewsTrack = document.getElementById('reviews-track');
+        const names = ["Sarah M.", "John D.", "Emma W.", "Michael B.", "Jessica L.", "David K.", "Olivia R.", "James P.", "Sophia T.", "Daniel H."];
+        const comments = [
+            "Best sourdough in Rourkela! Absolutely amazing crust.",
+            "The Kulhad Coffee is divine and the atmosphere is so cozy.",
+            "Loved the Bento cakes. Perfect for small gifts!",
+            "A hidden gem in Odisha. The interior is beautiful and warm.",
+            "Fresh ingredients you can taste. The Pine Tropic is a must-try.",
+            "Perfect place for a morning date. 5 stars!",
+            "The Choco Muse pastry was moist and not too sweet.",
+            "Staff is super friendly and the smell is heavenly.",
+            "My go-to spot for working remotely. Great vibe.",
+            "Authentic artisan baking at its finest."
+        ];
+
+        // Generate 30 reviews (looping through data)
+        const reviewsData = [];
+        for(let i=0; i<30; i++) {
+            reviewsData.push({
+                name: names[i % names.length],
+                text: comments[i % comments.length],
+                stars: 5
+            });
+        }
+
+        function createReviewCard(review) {
+            return `
+                <div class="w-80 bg-white p-6 rounded-xl shadow-sm border border-brand-beige mx-4 flex-shrink-0">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-beige flex items-center justify-center font-bold text-brand-brown">${review.name.charAt(0)}</div>
+                        <div>
+                            <p class="font-bold text-brand-dark text-sm">${review.name}</p>
+                            <div class="text-brand-accent text-xs">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-brand-soft-text text-sm italic">"${review.text}"</p>
+                </div>
+            `;
+        }
+
+        // Add original set
+        reviewsData.forEach(r => {
+            reviewsTrack.innerHTML += createReviewCard(r);
+        });
+        // Duplicate set for smooth infinite scroll
+        reviewsData.forEach(r => {
+            reviewsTrack.innerHTML += createReviewCard(r);
+        });
+
+        // 4. Modal Logic & Tabs
+        const modal = document.getElementById('menu-modal');
+        const modalPanel = document.getElementById('modal-panel');
+        const tabBakery = document.getElementById('tab-bakery');
+        const tabCafe = document.getElementById('tab-cafe');
+        const contentBakery = document.getElementById('content-bakery');
+        const contentCafe = document.getElementById('content-cafe');
+
+        function openMenuModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalPanel.classList.remove('translate-y-full', 'scale-95', 'opacity-0');
+            }, 10);
+        }
+
+        function closeMenuModal() {
+            modalPanel.classList.add('translate-y-full', 'scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function switchTab(tab) {
+            if(tab === 'bakery') {
+                tabBakery.classList.add('tab-active');
+                tabBakery.classList.remove('tab-inactive');
+                tabCafe.classList.add('tab-inactive');
+                tabCafe.classList.remove('tab-active');
+                
+                contentBakery.classList.remove('hidden');
+                contentCafe.classList.add('hidden');
+            } else {
+                tabCafe.classList.add('tab-active');
+                tabCafe.classList.remove('tab-inactive');
+                tabBakery.classList.add('tab-inactive');
+                tabBakery.classList.remove('tab-active');
+                
+                contentCafe.classList.remove('hidden');
+                contentBakery.classList.add('hidden');
+            }
+        }
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenuModal();
+        });
+
+        // 5. Navbar Transition
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md', 'bg-brand-cream/95');
+                nav.classList.remove('py-4');
+                nav.classList.add('py-2');
+            } else {
+                nav.classList.remove('shadow-md', 'bg-brand-cream/95');
+                nav.classList.add('py-4');
+                nav.classList.remove('py-2');
+            }
+        });
+
+        // 6. Simple Intersection Observer for Fade In
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
